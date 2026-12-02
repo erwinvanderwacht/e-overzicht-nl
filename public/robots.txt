@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.e-overzicht.nl/sitemap_index.xml

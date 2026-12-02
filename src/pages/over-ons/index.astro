@@ -1,0 +1,13 @@
+---
+import Static from '../../components/Static.astro';
+import { SITES } from '../../lib/sites';
+---
+<Static title="Over E-overzicht.nl" seoTitle="Over ons | E-overzicht.nl" description="E-overzicht.nl is het startpunt van de e-sites van Imezo: e-aanmaken, e-downloaden, e-datums en e-verjaardagen. Wie we zijn en hoe we werken." path="/over-ons/">
+  <p>Sinds 2016 maken we kleine websites die elk één onderwerp zo eenvoudig mogelijk uitleggen. E-overzicht.nl zet ze op een rij, zodat je snel bij de juiste site uitkomt.</p>
+  <h2>Onze sites</h2>
+  <ul>{SITES.map((s) => <li><a href={s.url + '/'}>{s.naam}</a>: {s.kort.toLowerCase()}</li>)}</ul>
+  <h2>Hoe we werken</h2>
+  <p>We schrijven in gewone taal, met genummerde stappen waar dat helpt. Bedragen, data en regels nemen we over van officiële bronnen, zoals de Rijksoverheid en de makers van de software zelf, en we lopen ze regelmatig na.</p>
+  <h2>Contact</h2>
+  <p>Een vraag of een fout gezien? Mail naar <a href="mailto:info@imezo.nl">info@imezo.nl</a>. E-overzicht.nl is onderdeel van Imezo.</p>
+</Static>
