@@ -16,9 +16,3 @@ export const INL: (Inlog & { par: string })[] = order(INLOGGEN, GROEPEN).map((x,
 export const OPZ: (Opzeg & { par: string })[] = order(OPZEGGEN, OGROEPEN).map((x, i) => ({ ...x, par: `2.${String(i + 1).padStart(2, '0')}` }));
 export { GROEPEN, OGROEPEN };
 
-export const GIDSEN = [
-  { naam: 'E-aanmaken.nl', url: 'https://www.e-aanmaken.nl/', wat: 'uitgebreide gidsen voor mail en social media' },
-  { naam: 'E-downloaden.nl', url: 'https://www.e-downloaden.nl/', wat: "programma's en apps veilig downloaden" },
-  { naam: 'E-datums.nl', url: 'https://www.e-datums.nl/', wat: 'weeknummers, vakanties en feestdagen' },
-  { naam: 'E-verjaardagen.nl', url: 'https://www.e-verjaardagen.nl/', wat: 'leeftijd en verjaardagen' },
-];

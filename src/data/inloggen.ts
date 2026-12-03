@@ -12,7 +12,6 @@ export interface Inlog {
   vergeten?: { label: string; url: string };
   problemen: QA[];
   faq: QA[];
-  gids?: string;         // uitgebreide gids op een e-site
 }
 
 const DIGID_PROBLEMEN: QA[] = [
@@ -37,7 +36,6 @@ export const INLOGGEN: Inlog[] = [
       { v: 'Is Hotmail hetzelfde als Outlook?', a: 'Ja. Microsoft heeft Hotmail in 2013 omgezet naar Outlook.com. Je oude Hotmail-adres blijft gewoon werken.' },
       { v: 'Kost inloggen bij Hotmail geld?', a: 'Nee, Outlook.com is gratis. Alleen extra opslag of Microsoft 365 is betaald.' },
     ],
-    gids: 'https://www.e-aanmaken.nl/hotmail-inloggen/',
   },
   {
     slug: 'outlook', naam: 'Outlook', groep: 'mail',
@@ -68,7 +66,6 @@ export const INLOGGEN: Inlog[] = [
     faq: [
       { v: 'Kan ik met meerdere Gmail-accounts tegelijk inloggen?', a: 'Ja. Klik rechtsboven op je profielfoto en kies Nog een account toevoegen. Je wisselt daarna met één klik.' },
     ],
-    gids: 'https://www.e-aanmaken.nl/gmail-inloggen/',
   },
   {
     slug: 'kpn-webmail', naam: 'KPN webmail', groep: 'mail',
@@ -84,7 +81,6 @@ export const INLOGGEN: Inlog[] = [
     faq: [
       { v: 'Werkt mijn @hetnet.nl-adres nog?', a: 'Ja, als je het in gebruik hebt gehouden. Je logt in via dezelfde KPN-webmail.' },
     ],
-    gids: 'https://www.e-aanmaken.nl/kpn-webmail/',
   },
   {
     slug: 'ziggo-mail', naam: 'Ziggo mail', groep: 'mail',
@@ -100,7 +96,6 @@ export const INLOGGEN: Inlog[] = [
     faq: [
       { v: 'Hoeveel mailadressen krijg ik bij Ziggo?', a: 'Bij een internetabonnement kun je tot zes mailadressen aanmaken in Mijn Ziggo.' },
     ],
-    gids: 'https://www.e-aanmaken.nl/ziggo-webmail/',
   },
   {
     slug: 'icloud', naam: 'iCloud', groep: 'mail',

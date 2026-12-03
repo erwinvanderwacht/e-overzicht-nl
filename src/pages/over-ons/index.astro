@@ -1,6 +1,5 @@
 ---
 import Static from '../../components/Static.astro';
-import { GIDSEN } from '../../lib/site';
 ---
 <Static title="Over E-overzicht" seoTitle="Over ons | E-overzicht" description="E-overzicht is het handboek voor online Nederland. Wie we zijn, hoe we werken en hoe we de informatie controleren." path="/over-ons/">
   <p>E-overzicht is een handboek voor alles wat je online moet regelen in Nederland: inloggen, opzeggen en meer. Elke paragraaf geeft kort antwoord, met de officiële link en de stappen.</p>
@@ -10,8 +9,6 @@ import { GIDSEN } from '../../lib/site';
     <li>Telefoonnummers en adressen nemen we over van de officiële pagina's. Elke paragraaf vermeldt wanneer we die voor het laatst hebben gecontroleerd.</li>
     <li>We zijn niet verbonden aan de bedrijven en organisaties die we beschrijven.</li>
   </ul>
-  <h2>Onze themasites</h2>
-  <ul>{GIDSEN.map((g) => <li><a href={g.url}>{g.naam}</a>: {g.wat}</li>)}</ul>
   <h2>Contact</h2>
   <p>Fout gezien of een dienst gemist? Mail naar <a href="mailto:info@imezo.nl">info@imezo.nl</a>. E-overzicht is onderdeel van Imezo.</p>
 </Static>

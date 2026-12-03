@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { INL, OPZ, HOOFDSTUKKEN, GIDSEN, GROEPEN, OGROEPEN } from '../lib/site';
+import { INL, OPZ, HOOFDSTUKKEN, GROEPEN, OGROEPEN } from '../lib/site';
 const populairIn = ['hotmail', 'gmail', 'digid', 'mijnoverheid', 'kpn-webmail', 'ziggo-mail', 'uwv', 'belastingdienst'].map((s) => INL.find((x) => x.slug === s)!).filter(Boolean);
 const populairOp = ['vriendenloterij', 'videoland', 'ziggo', 'postcodeloterij', 'netflix', 'kpn'].map((s) => OPZ.find((x) => x.slug === s)!).filter(Boolean);
 const aantal = { inloggen: INL.length, opzeggen: OPZ.length } as Record<string, number>;
@@ -44,33 +44,27 @@ const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGRO
       </section>
     </div>
 
-    <section class="box gidsen">
-      <h2>Uitgebreide gidsen</h2>
-      <p>Wil je het helemaal uitgelegd hebben, met schermafbeeldingen en tools? Dat staat op onze themasites:</p>
-      <ul>{GIDSEN.map((g) => <li><a href={g.url}>{g.naam}</a>: {g.wat}</li>)}</ul>
-    </section>
   </div>
 </Base>
 <style>
-  .hero { padding: 2.6rem 0 2.2rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--paper), #f6f0e2); }
-  .hero h1 { max-width: 18ch; }
-  .lead { max-width: 52ch; }
-  .groot { display: flex; max-width: 640px; margin-top: 1.4rem; background: #fff; border: 2px solid var(--green); border-radius: 12px; overflow: hidden; }
-  .groot input { flex: 1; border: 0; padding: 1rem 1.2rem; font: inherit; font-size: 1.1rem; min-width: 0; }
+.hero { padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+  .hero h1 { max-width: 22ch; }
+  .groot { display: flex; max-width: 620px; margin-top: 24px; border: 1px solid var(--ink); border-radius: var(--r); overflow: hidden; }
+  .groot input { flex: 1; border: 0; padding: 14px 16px; font: inherit; font-size: 1.05rem; min-width: 0; }
   .groot input:focus { outline: none; }
-  .groot button { border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 700; padding: 0 1.5rem; cursor: pointer; }
+  .groot button { border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 600; padding: 0 24px; cursor: pointer; }
   .sr { position: absolute; left: -9999px; }
-  .kop { margin-top: 2.4rem; }
-  .hfd { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .hk { display: flex; gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; text-decoration: none; color: var(--text); }
-  .hk:hover { border-color: var(--green); }
-  .nr { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; color: var(--amber); line-height: 1; min-width: 2.2rem; }
-  .hk strong { display: block; font-family: var(--serif); font-size: 1.4rem; color: var(--ink); }
-  .hk small { color: var(--muted); }
-  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-  .lijst { list-style: none; padding: 0; margin: 0; }
-  .lijst a { display: flex; gap: .7rem; padding: .5rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-  .lijst span { color: var(--amber); font-size: .85rem; min-width: 2.4rem; padding-top: .15rem; }
-  .gidsen { margin-top: 2.5rem; } .gidsen h2 { margin-top: 0; }
-  @media (max-width: 760px) { .hfd, .twee { grid-template-columns: 1fr; gap: 1rem; } }
+  .kop { margin-top: 40px; }
+  .hfd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hk { display: flex; gap: 16px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--r); padding: 20px 24px; text-decoration: none; color: var(--text); }
+  .hk:hover { border-color: var(--ink); }
+  .nr { font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1; min-width: 28px; }
+  .hk strong { display: block; font-size: 1.2rem; color: var(--ink); margin-bottom: 4px; }
+  .hk small { color: var(--muted); font-size: .9rem; }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .lijst { list-style: none; padding: 0; margin: 0 0 16px; border-top: 1px solid var(--line); }
+  .lijst a { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text); }
+  .lijst a:hover { color: var(--accent); }
+  .lijst span { color: var(--muted); font-size: .8rem; min-width: 34px; padding-top: 2px; }
+  @media (max-width: 760px) { .hero { padding: 32px 0 28px; } .hfd, .twee { grid-template-columns: 1fr; gap: 16px; } .twee { gap: 8px; } }
 </style>

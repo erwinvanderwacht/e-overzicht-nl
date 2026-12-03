@@ -2,8 +2,8 @@
 interface Props { titel: string; nr: number; base: string; groepen: Record<string, string>; items: { slug: string; naam: string; groep: string; par: string }[]; actief?: string; suffix: string }
 const { titel, nr, base, groepen, items, actief, suffix } = Astro.props;
 ---
-<details class="toc" open>
-  <summary>Hoofdstuk {nr}: {titel}</summary>
+<nav class="toc" aria-label={`Inhoud hoofdstuk ${nr}`}>
+  <strong>Hoofdstuk {nr}: {titel}</strong>
   <div>
     {Object.entries(groepen).map(([g, label]) => {
       const lijst = items.filter((i) => i.groep === g);
@@ -15,14 +15,14 @@ const { titel, nr, base, groepen, items, actief, suffix } = Astro.props;
       );
     })}
   </div>
-</details>
+</nav>
 <style>
-  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 1.1rem; font-size: .93rem; }
-  .toc summary { font-family: var(--serif); font-size: 1.05rem; }
-  .tg h3 { font-family: var(--sans); font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: .9rem 0 .3rem; }
+.toc { font-size: .9rem; }
+  .toc > strong { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .tg h3 { font-size: .82rem; font-weight: 600; color: var(--ink); margin: 16px 0 4px; }
   .toc ul { list-style: none; padding: 0; margin: 0; }
-  .toc li a { display: flex; gap: .6rem; padding: .22rem 0; text-decoration: none; color: var(--text); }
-  .toc li a span { color: var(--amber); font-variant-numeric: tabular-nums; font-size: .82rem; padding-top: .1rem; min-width: 2.2rem; }
-  .toc li a:hover { color: var(--green); text-decoration: underline; }
-  .toc li a[aria-current] { font-weight: 700; color: var(--green); }
+  .toc li a { display: flex; gap: 10px; padding: 3px 0; text-decoration: none; color: var(--text); }
+  .toc li a span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .8rem; padding-top: 1px; min-width: 30px; }
+  .toc li a:hover { color: var(--accent); }
+  .toc li a[aria-current] { color: var(--accent); font-weight: 600; }
 </style>
