@@ -16,3 +16,7 @@ export const INL: (Inlog & { par: string })[] = order(INLOGGEN, GROEPEN).map((x,
 export const OPZ: (Opzeg & { par: string })[] = order(OPZEGGEN, OGROEPEN).map((x, i) => ({ ...x, par: `2.${String(i + 1).padStart(2, '0')}` }));
 export { GROEPEN, OGROEPEN };
 
+
+// AdSense: zet hier het slot-id van de e-overzicht-unit zodra de site is goedgekeurd.
+export const ADSENSE_CLIENT = 'ca-pub-9944177034374776';
+export const AD_SLOT_RAIL: string | null = null;

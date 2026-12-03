@@ -1,0 +1,18 @@
+---
+import { ADSENSE_CLIENT, AD_SLOT_RAIL } from '../lib/site';
+---
+{AD_SLOT_RAIL && (
+  <aside class="rail" aria-label="Advertentie">
+    <div class="sticky">
+      <span>Advertentie</span>
+      <ins class="adsbygoogle" style="display:block;width:300px;height:600px" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOT_RAIL}></ins>
+      <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </aside>
+)}
+<style>
+  .rail { width: 300px; }
+  .sticky { position: sticky; top: 24px; }
+  .rail span { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
+  @media (max-width: 1000px) { .rail { display: none; } }
+</style>

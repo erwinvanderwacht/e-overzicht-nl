@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Toc from '../../components/Toc.astro';
 import Veilig from '../../components/Veilig.astro';
 import Faq from '../../components/Faq.astro';
+import Rail from '../../components/Rail.astro';
+import { AD_SLOT_RAIL } from '../../lib/site';
 import { INL, GROEPEN, GECONTROLEERD, SITE } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -22,10 +23,10 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title={title} description={desc} path={path} schema={schema} crumbs={[{ label: 'Handboek', href: '/' }, { label: '1. Inloggen', href: '/inloggen/' }, { label: p.naam }]}>
-  <div class="wrap page">
+<Base title={title} description={desc} path={path} schema={schema} crumbs={[{ label: 'Handboek', href: '/' }, { label: 'Inloggen', href: '/inloggen/' }, { label: p.naam }]}>
+  <div class:list={["wrap", "page", { metrail: AD_SLOT_RAIL }]}>
     <article>
-      <span class="par">§ {p.par} · {GROEPEN[p.groep]}</span>
+      <span class="par">{GROEPEN[p.groep]}</span>
       <h1>{p.naam} inloggen</h1>
       <p class="lead">{p.kort}</p>
 
@@ -59,17 +60,19 @@ const schema = [
       {verwant.length > 0 && (
         <section>
           <h2>Ook in deze paragraaf</h2>
-          <ul class="verwant">{verwant.map((v) => <li><a href={`/inloggen/${v.slug}/`}><span>{v.par}</span>{v.naam} inloggen</a></li>)}</ul>
+          <ul class="verwant">{verwant.map((v) => <li><a href={`/inloggen/${v.slug}/`}>{`${v.naam} inloggen`}</a></li>)}</ul>
         </section>
       )}
       <p class="ctrl">Laatst gecontroleerd: {GECONTROLEERD}. Klopt er iets niet meer? Mail naar <a href="mailto:info@imezo.nl">info@imezo.nl</a>.</p>
     </article>
-    <aside class="side"><Toc titel="Inloggen" nr={1} base="/inloggen/" groepen={GROEPEN} items={INL} actief={p.slug} suffix="" /></aside>
+    <Rail />
   </div>
 </Base>
 
 <style>
-.page { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; padding-top: 16px; }
+  .page { padding-top: 16px; }
+  .metrail { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
+  @media (max-width: 1000px) { .metrail { grid-template-columns: 1fr; } }
   article { max-width: 740px; }
   .officieel { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 24px 0; border-left: 3px solid var(--accent); }
   .lbl { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -85,8 +88,6 @@ const schema = [
   .recht p { margin: 4px 0 0; }
   .verwant { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; border-top: 1px solid var(--line); }
   .verwant a { display: flex; gap: 10px; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .verwant span { color: var(--muted); font-size: .8rem; min-width: 34px; padding-top: 2px; }
   .ctrl { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
-  .side { padding-top: 8px; }
-  @media (max-width: 900px) { .page { grid-template-columns: 1fr; gap: 32px; } .verwant { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .verwant { grid-template-columns: 1fr; } }
 </style>

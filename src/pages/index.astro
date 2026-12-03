@@ -9,8 +9,7 @@ const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGRO
 <Base title="E-overzicht: het handboek voor online Nederland (inloggen, opzeggen) " description="Inloggen bij DigiD, Hotmail of je bank? Een abonnement opzeggen? E-overzicht is het handboek voor online Nederland: per dienst de officiële link en stap voor stap uitleg." path="/">
   <section class="hero">
     <div class="wrap">
-      <span class="par">Het handboek voor online Nederland</span>
-      <h1>Alles wat je online moet regelen, in één handboek</h1>
+            <h1>Alles wat je online moet regelen, in één handboek</h1>
       <p class="lead">Inloggen, opzeggen en meer: per dienst de officiële link, wat je nodig hebt en wat je doet als het niet lukt. Kort, duidelijk en nagelopen.</p>
       <form class="groot" action="/zoeken/" role="search">
         <label class="sr" for="q2">Waar zoek je naar?</label>
@@ -25,8 +24,7 @@ const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGRO
     <div class="hfd">
       {HOOFDSTUKKEN.map((h) => (
         <a class="hk" href={`/${h.slug}/`}>
-          <span class="nr">{h.nr}</span>
-          <span><strong>{h.titel}</strong><small>{aantal[h.slug]} paragrafen · {groepen[h.slug].join(', ')}</small></span>
+                    <span><strong>{h.titel}</strong><small>{`${aantal[h.slug]} onderwerpen: ${groepen[h.slug].join(', ').toLowerCase()}`}</small></span>
         </a>
       ))}
     </div>
@@ -34,13 +32,13 @@ const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGRO
     <div class="twee">
       <section>
         <h2>Veel gezocht: inloggen</h2>
-        <ul class="lijst">{populairIn.map((p) => <li><a href={`/inloggen/${p.slug}/`}><span>{p.par}</span>{p.naam} inloggen</a></li>)}</ul>
-        <p><a href="/inloggen/">Alle {INL.length} inlogpagina's ›</a></p>
+        <ul class="lijst">{populairIn.map((p) => <li><a href={`/inloggen/${p.slug}/`}>{`${p.naam} inloggen`}</a></li>)}</ul>
+        <p><a href="/inloggen/">{`Alle ${INL.length} inlogpagina's`} ›</a></p>
       </section>
       <section>
         <h2>Veel gezocht: opzeggen</h2>
-        <ul class="lijst">{populairOp.map((p) => <li><a href={`/opzeggen/${p.slug}/`}><span>{p.par}</span>{p.naam} opzeggen</a></li>)}</ul>
-        <p><a href="/opzeggen/">Alle {OPZ.length} opzegpagina's ›</a></p>
+        <ul class="lijst">{populairOp.map((p) => <li><a href={`/opzeggen/${p.slug}/`}>{`${p.naam} opzeggen`}</a></li>)}</ul>
+        <p><a href="/opzeggen/">{`Alle ${OPZ.length} opzegpagina's`} ›</a></p>
       </section>
     </div>
 
@@ -58,13 +56,11 @@ const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGRO
   .hfd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .hk { display: flex; gap: 16px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--r); padding: 20px 24px; text-decoration: none; color: var(--text); }
   .hk:hover { border-color: var(--ink); }
-  .nr { font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1; min-width: 28px; }
   .hk strong { display: block; font-size: 1.2rem; color: var(--ink); margin-bottom: 4px; }
   .hk small { color: var(--muted); font-size: .9rem; }
   .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
   .lijst { list-style: none; padding: 0; margin: 0 0 16px; border-top: 1px solid var(--line); }
   .lijst a { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text); }
   .lijst a:hover { color: var(--accent); }
-  .lijst span { color: var(--muted); font-size: .8rem; min-width: 34px; padding-top: 2px; }
   @media (max-width: 760px) { .hero { padding: 32px 0 28px; } .hfd, .twee { grid-template-columns: 1fr; gap: 16px; } .twee { gap: 8px; } }
 </style>

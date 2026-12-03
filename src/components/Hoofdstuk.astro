@@ -2,21 +2,19 @@
 interface Props { nr: number; base: string; groepen: Record<string, string>; items: { slug: string; naam: string; groep: string; par: string; kort: string }[]; suffix: string }
 const { nr, base, groepen, items, suffix } = Astro.props;
 ---
-{Object.entries(groepen).map(([g, label], gi) => {
+{Object.entries(groepen).map(([g, label]) => {
   const lijst = items.filter((i) => i.groep === g);
   return lijst.length > 0 && (
     <section class="hs">
-      <h2><span>{nr}.{gi + 1}</span> {label}</h2>
-      <ul>{lijst.map((i) => <li><a href={`${base}${i.slug}/`}><span class="p">{i.par}</span><span class="t"><strong>{i.naam} {suffix}</strong><small>{i.kort.split('. ')[0]}.</small></span></a></li>)}</ul>
+      <h2>{label}</h2>
+      <ul>{lijst.map((i) => <li><a href={`${base}${i.slug}/`}><span class="t"><strong>{`${i.naam} ${suffix}`}</strong><small>{i.kort.split('. ')[0]}.</small></span></a></li>)}</ul>
     </section>
   );
 })}
 <style>
-.hs h2 span { color: var(--muted); margin-right: 6px; }
   .hs ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; border-top: 1px solid var(--line); }
   .hs a { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text); }
   .hs a:hover strong { color: var(--accent); text-decoration: underline; }
-  .hs .p { color: var(--muted); font-size: .8rem; min-width: 34px; padding-top: 2px; font-variant-numeric: tabular-nums; }
   .hs strong { display: block; color: var(--ink); font-weight: 600; }
   .hs small { display: block; color: var(--muted); font-size: .86rem; line-height: 1.45; margin-top: 2px; }
   @media (max-width: 760px) { .hs ul { grid-template-columns: 1fr; } }

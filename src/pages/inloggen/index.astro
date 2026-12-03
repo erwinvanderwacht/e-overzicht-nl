@@ -10,10 +10,9 @@ const faq = [
   { v: 'Wat is tweestapsverificatie?', a: 'Naast je wachtwoord bevestig je het inloggen met een code of een melding op je telefoon. Een gestolen wachtwoord is dan niet genoeg om in je account te komen.' },
 ];
 ---
-<Base title="Inloggen: alle officiële inlogpagina's op een rij | E-overzicht" description={`Hoe log je in bij ${INL.length} diensten, van Hotmail en DigiD tot je bank, zorgverzekeraar en energieleverancier? Met de officiële link en stap voor stap uitleg.`} path="/inloggen/" crumbs={[{ label: 'Handboek', href: '/' }, { label: '1. Inloggen' }]} schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+<Base title="Inloggen: alle officiële inlogpagina's op een rij | E-overzicht" description={`Hoe log je in bij ${INL.length} diensten, van Hotmail en DigiD tot je bank, zorgverzekeraar en energieleverancier? Met de officiële link en stap voor stap uitleg.`} path="/inloggen/" crumbs={[{ label: 'Handboek', href: '/' }, { label: 'Inloggen' }]} schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
   <div class="wrap">
-    <span class="par">Hoofdstuk 1</span>
-    <h1>Inloggen</h1>
+        <h1>Inloggen</h1>
     <p class="lead">Voor {INL.length} veelgebruikte diensten: de officiële inlogpagina, waarmee je inlogt en wat je doet als het niet lukt.</p>
     <Veilig />
     <Hoofdstuk nr={1} base="/inloggen/" groepen={GROEPEN} items={INL} suffix="inloggen" />
