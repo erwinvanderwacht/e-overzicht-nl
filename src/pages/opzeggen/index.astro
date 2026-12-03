@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hoofdstuk from '../../components/Hoofdstuk.astro';
+import Faq from '../../components/Faq.astro';
+import { OPZ, OGROEPEN } from '../../lib/site';
+const faq = [
+  { v: 'Hoe lang is de opzegtermijn?', a: 'Na de eerste contractperiode is de opzegtermijn voor consumenten maximaal één maand. Dat staat in de wet. Tijdens een vast contract van bijvoorbeeld een of twee jaar moet je meestal wachten tot het einde.' },
+  { v: 'Mag een bedrijf eisen dat ik per brief opzeg?', a: 'Heb je het abonnement online afgesloten, dan moet je het ook online kunnen opzeggen. Veel bedrijven bieden daarnaast bellen of een brief aan.' },
+  { v: 'Wat als iemand is overleden?', a: 'De meeste bedrijven hebben een aparte, snelle procedure bij overlijden. Je hebt dan meestal een kopie van de overlijdensakte nodig.' },
+];
+---
+<Base title="Opzeggen: zo zeg je je abonnement op (loterij, streaming, internet) | E-overzicht" description={`Hoe zeg je ${OPZ.length} veelgebruikte abonnementen op? Per dienst de officiële opzegpagina, telefoonnummer en de stappen. Plus je rechten bij opzeggen.`} path="/opzeggen/" crumbs={[{ label: 'Handboek', href: '/' }, { label: '2. Opzeggen' }]} schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <div class="wrap">
+    <span class="par">Hoofdstuk 2</span>
+    <h1>Opzeggen</h1>
+    <p class="lead">Van de VriendenLoterij tot Netflix en Ziggo: per dienst hoe je opzegt, met de officiële pagina en de nummers die je nodig hebt.</p>
+    <div class="box regels">
+      <h2>Je rechten in het kort</h2>
+      <ul>
+        <li>Na de eerste contractperiode zeg je maandelijks op, met een opzegtermijn van maximaal één maand.</li>
+        <li>Een stilzwijgend verlengd contract loopt daarna voor onbepaalde tijd en is maandelijks opzegbaar.</li>
+        <li>Bewaar altijd de bevestiging van je opzegging.</li>
+      </ul>
+    </div>
+    <Hoofdstuk nr={2} base="/opzeggen/" groepen={OGROEPEN} items={OPZ} suffix="opzeggen" />
+    <div class="narrow"><Faq items={faq} /></div>
+  </div>
+</Base>
+<style>.regels { margin: 1.5rem 0; } .regels h2 { margin-top: 0; font-size: 1.25rem; } .regels ul { margin: 0; padding-left: 1.2rem; }</style>

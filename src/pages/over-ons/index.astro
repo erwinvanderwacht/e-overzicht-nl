@@ -1,13 +1,17 @@
 ---
 import Static from '../../components/Static.astro';
-import { SITES } from '../../lib/sites';
+import { GIDSEN } from '../../lib/site';
 ---
-<Static title="Over E-overzicht.nl" seoTitle="Over ons | E-overzicht.nl" description="E-overzicht.nl is het startpunt van de e-sites van Imezo: e-aanmaken, e-downloaden, e-datums en e-verjaardagen. Wie we zijn en hoe we werken." path="/over-ons/">
-  <p>Sinds 2016 maken we kleine websites die elk één onderwerp zo eenvoudig mogelijk uitleggen. E-overzicht.nl zet ze op een rij, zodat je snel bij de juiste site uitkomt.</p>
-  <h2>Onze sites</h2>
-  <ul>{SITES.map((s) => <li><a href={s.url + '/'}>{s.naam}</a>: {s.kort.toLowerCase()}</li>)}</ul>
+<Static title="Over E-overzicht" seoTitle="Over ons | E-overzicht" description="E-overzicht is het handboek voor online Nederland. Wie we zijn, hoe we werken en hoe we de informatie controleren." path="/over-ons/">
+  <p>E-overzicht is een handboek voor alles wat je online moet regelen in Nederland: inloggen, opzeggen en meer. Elke paragraaf geeft kort antwoord, met de officiële link en de stappen.</p>
   <h2>Hoe we werken</h2>
-  <p>We schrijven in gewone taal, met genummerde stappen waar dat helpt. Bedragen, data en regels nemen we over van officiële bronnen, zoals de Rijksoverheid en de makers van de software zelf, en we lopen ze regelmatig na.</p>
+  <ul>
+    <li>We linken alleen naar officiële websites van de organisatie zelf.</li>
+    <li>Telefoonnummers en adressen nemen we over van de officiële pagina's. Elke paragraaf vermeldt wanneer we die voor het laatst hebben gecontroleerd.</li>
+    <li>We zijn niet verbonden aan de bedrijven en organisaties die we beschrijven.</li>
+  </ul>
+  <h2>Onze themasites</h2>
+  <ul>{GIDSEN.map((g) => <li><a href={g.url}>{g.naam}</a>: {g.wat}</li>)}</ul>
   <h2>Contact</h2>
-  <p>Een vraag of een fout gezien? Mail naar <a href="mailto:info@imezo.nl">info@imezo.nl</a>. E-overzicht.nl is onderdeel van Imezo.</p>
+  <p>Fout gezien of een dienst gemist? Mail naar <a href="mailto:info@imezo.nl">info@imezo.nl</a>. E-overzicht is onderdeel van Imezo.</p>
 </Static>

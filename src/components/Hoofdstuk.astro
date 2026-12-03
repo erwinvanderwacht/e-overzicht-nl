@@ -1,0 +1,23 @@
+---
+interface Props { nr: number; base: string; groepen: Record<string, string>; items: { slug: string; naam: string; groep: string; par: string; kort: string }[]; suffix: string }
+const { nr, base, groepen, items, suffix } = Astro.props;
+---
+{Object.entries(groepen).map(([g, label], gi) => {
+  const lijst = items.filter((i) => i.groep === g);
+  return lijst.length > 0 && (
+    <section class="hs">
+      <h2><span>{nr}.{gi + 1}</span> {label}</h2>
+      <ul>{lijst.map((i) => <li><a href={`${base}${i.slug}/`}><span class="p">{i.par}</span><span class="t"><strong>{i.naam} {suffix}</strong><small>{i.kort.split('. ')[0]}.</small></span></a></li>)}</ul>
+    </section>
+  );
+})}
+<style>
+  .hs h2 span { color: var(--amber); font-family: var(--sans); font-size: 1rem; margin-right: .3rem; }
+  .hs ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .hs a { display: flex; gap: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; text-decoration: none; color: var(--text); height: 100%; }
+  .hs a:hover { border-color: var(--green); }
+  .hs .p { color: var(--amber); font-weight: 700; font-size: .85rem; min-width: 2.4rem; padding-top: .15rem; }
+  .hs strong { display: block; color: var(--ink); }
+  .hs small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: .15rem; }
+  @media (max-width: 760px) { .hs ul { grid-template-columns: 1fr; } }
+</style>

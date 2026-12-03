@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
+import Veilig from '../../components/Veilig.astro';
+import Faq from '../../components/Faq.astro';
+import { OPZ, OGROEPEN, GECONTROLEERD } from '../../lib/site';
+
+export function getStaticPaths() {
+  return OPZ.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const path = `/opzeggen/${p.slug}/`;
+const verwant = OPZ.filter((x) => x.groep === p.groep && x.slug !== p.slug).slice(0, 6);
+const faq = [
+  ...p.faq,
+  { v: `Hoe weet ik zeker dat mijn opzegging bij ${p.naam} is gelukt?`, a: 'Je krijgt een bevestiging per mail of brief. Bewaar die. Komt er daarna toch nog een afschrijving voor een nieuwe periode, neem dan contact op en stuur de bevestiging mee.' },
+];
+const title = `${p.naam} opzeggen: zo doe je het (online, bellen of brief) | E-overzicht`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'HowTo', name: `${p.naam} opzeggen`, step: p.stappen.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={title} description={p.kort.slice(0, 158)} path={path} schema={schema} crumbs={[{ label: 'Handboek', href: '/' }, { label: '2. Opzeggen', href: '/opzeggen/' }, { label: p.naam }]}>
+  <div class="wrap page">
+    <article>
+      <span class="par">§ {p.par} · {OGROEPEN[p.groep]}</span>
+      <h1>{p.naam} opzeggen</h1>
+      <p class="lead">{p.kort}</p>
+
+      <div class="box officieel">
+        <div><span class="lbl">Officiële pagina</span><strong>{p.urlLabel}</strong></div>
+        <a class="btn" href={p.url} rel="noopener" target="_blank">Naar {p.naam} <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <h2>Zo kun je opzeggen</h2>
+      <table>
+        <thead><tr><th scope="col">Manier</th><th scope="col">Hoe</th></tr></thead>
+        <tbody>{p.manieren.map((m) => <tr><td><strong>{m.hoe}</strong></td><td>{m.detail}</td></tr>)}</tbody>
+      </table>
+
+      <h2>Stap voor stap</h2>
+      <ol class="stappen">{p.stappen.map((s) => <li>{s}</li>)}</ol>
+
+      {p.letop.length > 0 && (
+        <section class="letop"><h2>Let op</h2><ul>{p.letop.map((l) => <li>{l}</li>)}</ul></section>
+      )}
+
+      <aside class="recht">
+        <strong>Je rechten bij opzeggen</strong>
+        <p>Na de eerste contractperiode mag je een abonnement op elk moment opzeggen met een opzegtermijn van maximaal één maand. Dat geldt bijvoorbeeld voor internet, telefoon, loterijen, kranten en sportscholen. Lees meer op <a href="/opzeggen/">de hoofdstukpagina</a>.</p>
+      </aside>
+
+      <Veilig />
+      <Faq items={faq} />
+
+      {verwant.length > 0 && (
+        <section>
+          <h2>Ook in deze paragraaf</h2>
+          <ul class="verwant">{verwant.map((v) => <li><a href={`/opzeggen/${v.slug}/`}><span>{v.par}</span>{v.naam} opzeggen</a></li>)}</ul>
+        </section>
+      )}
+      <p class="ctrl">Laatst gecontroleerd: {GECONTROLEERD}. Telefoonnummers en adressen komen van de officiële opzegpagina.</p>
+    </article>
+    <aside class="side"><Toc titel="Opzeggen" nr={2} base="/opzeggen/" groepen={OGROEPEN} items={OPZ} actief={p.slug} suffix="" /></aside>
+  </div>
+</Base>
+
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 3rem; padding-top: 1rem; }
+  article { max-width: 760px; }
+  .officieel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; border-left: 5px solid var(--amber); }
+  .lbl { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .officieel strong { font-size: 1.1rem; color: var(--ink); word-break: break-word; }
+  table { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .letop ul { padding-left: 1.2rem; }
+  .recht { background: var(--warn); border-radius: 10px; padding: .9rem 1.1rem; margin-top: 2rem; }
+  .recht strong { font-family: var(--serif); }
+  .recht p { margin: .3rem 0 0; }
+  .verwant { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .3rem 1.5rem; }
+  .verwant a { display: flex; gap: .6rem; text-decoration: none; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+  .verwant span { color: var(--amber); font-size: .85rem; min-width: 2.4rem; }
+  .ctrl { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
+  .side { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto; }
+  @media (max-width: 900px) { .page { grid-template-columns: 1fr; gap: 1.5rem; } .side { position: static; max-height: none; } .verwant { grid-template-columns: 1fr; } }
+</style>

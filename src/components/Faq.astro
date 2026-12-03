@@ -1,0 +1,5 @@
+---
+interface Props { items: { v: string; a: string }[]; titel?: string }
+const { items, titel = 'Veelgestelde vragen' } = Astro.props;
+---
+{items.length > 0 && (<section><h2>{titel}</h2>{items.map((f) => <details><summary>{f.v}</summary><div><p>{f.a}</p></div></details>)}</section>)}

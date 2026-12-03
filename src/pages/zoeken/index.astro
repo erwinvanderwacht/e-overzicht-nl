@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Zoeken in het handboek | E-overzicht" path="/zoeken/" robots="noindex" crumbs={[{ label: 'Handboek', href: '/' }, { label: 'Zoeken' }]}>
+  <div class="wrap narrow">
+    <h1>Zoeken</h1>
+    <p id="status">Typ een zoekwoord in de balk bovenaan.</p>
+    <ul id="res"></ul>
+  </div>
+  <script is:inline>
+  (async () => {
+    const q = (new URLSearchParams(location.search).get('q') || '').trim();
+    const st = document.getElementById('status'), ul = document.getElementById('res');
+    const inp = document.getElementById('q'); if (inp) inp.value = q;
+    if (!q) return;
+    const data = await fetch('/zoek.json').then((r) => r.json());
+    const woorden = q.toLowerCase().split(/\s+/).filter((w) => w && !['inloggen', 'opzeggen', 'hoe', 'mijn'].includes(w));
+    const wil = /opzeg/i.test(q) ? 'opzeggen' : /inlog|login/i.test(q) ? 'inloggen' : '';
+    const score = (d) => { const t = (d.t + ' ' + d.k).toLowerCase(); let s = 0; for (const w of woorden) { if (d.t.toLowerCase().includes(w)) s += 3; else if (t.includes(w)) s += 1; } if (wil && d.u.includes(wil)) s += 2; return s; };
+    const hits = data.map((d) => [score(d), d]).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 20);
+    st.textContent = hits.length ? `${hits.length} resultaten voor "${q}"` : `Niets gevonden voor "${q}". Probeer een ander woord, bijvoorbeeld de naam van de dienst.`;
+    for (const [, d] of hits) { const li = document.createElement('li'); li.innerHTML = `<a href="${d.u}"><span>${d.p}</span><strong></strong></a><p></p>`; li.querySelector('strong').textContent = d.t; li.querySelector('p').textContent = d.k; ul.appendChild(li); }
+  })();
+  </script>
+</Base>
+<style>
+  #res { list-style: none; padding: 0; }
+  #res li { border-bottom: 1px solid var(--line); padding: .8rem 0; }
+  #res a { display: flex; gap: .7rem; text-decoration: none; font-size: 1.1rem; }
+  #res span { color: var(--amber); font-size: .85rem; min-width: 2.4rem; padding-top: .2rem; }
+  #res p { margin: .2rem 0 0 3.1rem; color: var(--muted); font-size: .95rem; }
+</style>

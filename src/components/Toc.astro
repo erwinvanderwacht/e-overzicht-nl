@@ -1,0 +1,28 @@
+---
+interface Props { titel: string; nr: number; base: string; groepen: Record<string, string>; items: { slug: string; naam: string; groep: string; par: string }[]; actief?: string; suffix: string }
+const { titel, nr, base, groepen, items, actief, suffix } = Astro.props;
+---
+<details class="toc" open>
+  <summary>Hoofdstuk {nr}: {titel}</summary>
+  <div>
+    {Object.entries(groepen).map(([g, label]) => {
+      const lijst = items.filter((i) => i.groep === g);
+      return lijst.length > 0 && (
+        <div class="tg">
+          <h3>{label}</h3>
+          <ul>{lijst.map((i) => <li><a href={`${base}${i.slug}/`} aria-current={i.slug === actief ? 'page' : undefined}><span>{i.par}</span>{i.naam} {suffix}</a></li>)}</ul>
+        </div>
+      );
+    })}
+  </div>
+</details>
+<style>
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 1.1rem; font-size: .93rem; }
+  .toc summary { font-family: var(--serif); font-size: 1.05rem; }
+  .tg h3 { font-family: var(--sans); font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: .9rem 0 .3rem; }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  .toc li a { display: flex; gap: .6rem; padding: .22rem 0; text-decoration: none; color: var(--text); }
+  .toc li a span { color: var(--amber); font-variant-numeric: tabular-nums; font-size: .82rem; padding-top: .1rem; min-width: 2.2rem; }
+  .toc li a:hover { color: var(--green); text-decoration: underline; }
+  .toc li a[aria-current] { font-weight: 700; color: var(--green); }
+</style>

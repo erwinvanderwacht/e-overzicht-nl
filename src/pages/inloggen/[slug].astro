@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
+import Veilig from '../../components/Veilig.astro';
+import Faq from '../../components/Faq.astro';
+import { INL, GROEPEN, GECONTROLEERD, SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  return INL.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const path = `/inloggen/${p.slug}/`;
+const verwant = INL.filter((x) => x.groep === p.groep && x.slug !== p.slug).slice(0, 6);
+const extraFaq = [
+  { v: `Waar log ik veilig in bij ${p.naam}?`, a: `Alleen op de officiële pagina: ${p.urlLabel}. Controleer in de adresbalk of dat adres er echt staat voordat je iets invult.` },
+];
+const faq = [...p.faq, ...extraFaq];
+const title = `${p.naam} inloggen: zo kom je erin (stap voor stap) | E-overzicht`;
+const desc = `${p.kort}`.slice(0, 158);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'HowTo', name: `${p.naam} inloggen`, step: p.stappen.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={title} description={desc} path={path} schema={schema} crumbs={[{ label: 'Handboek', href: '/' }, { label: '1. Inloggen', href: '/inloggen/' }, { label: p.naam }]}>
+  <div class="wrap page">
+    <article>
+      <span class="par">§ {p.par} · {GROEPEN[p.groep]}</span>
+      <h1>{p.naam} inloggen</h1>
+      <p class="lead">{p.kort}</p>
+
+      <div class="box officieel">
+        <div>
+          <span class="lbl">Officiële inlogpagina</span>
+          <strong>{p.urlLabel}</strong>
+        </div>
+        <a class="btn" href={p.url} rel="noopener" target="_blank">Naar {p.naam} <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <h2>Waarmee log je in?</h2>
+      <ul class="check">{p.methode.map((m) => <li>{m}</li>)}</ul>
+
+      <h2>Stap voor stap</h2>
+      <ol class="stappen">{p.stappen.map((s) => <li>{s}</li>)}</ol>
+
+      {p.vergeten && <p class="verg">Wachtwoord of inloggegevens kwijt? <a href={p.vergeten.url} rel="noopener" target="_blank">{p.vergeten.label} ↗</a></p>}
+
+      {p.problemen.length > 0 && (
+        <section>
+          <h2>Lukt het niet?</h2>
+          <dl class="prob">{p.problemen.map((q) => <><dt>{q.v}</dt><dd>{q.a}</dd></>)}</dl>
+        </section>
+      )}
+
+      <Veilig />
+      <Faq items={faq} />
+
+      {p.gids && <p class="gids">Uitgebreide uitleg met schermafbeeldingen: <a href={p.gids}>{p.naam} inloggen op E-aanmaken.nl</a></p>}
+
+      {verwant.length > 0 && (
+        <section>
+          <h2>Ook in deze paragraaf</h2>
+          <ul class="verwant">{verwant.map((v) => <li><a href={`/inloggen/${v.slug}/`}><span>{v.par}</span>{v.naam} inloggen</a></li>)}</ul>
+        </section>
+      )}
+      <p class="ctrl">Laatst gecontroleerd: {GECONTROLEERD}. Klopt er iets niet meer? Mail naar <a href="mailto:info@imezo.nl">info@imezo.nl</a>.</p>
+    </article>
+    <aside class="side"><Toc titel="Inloggen" nr={1} base="/inloggen/" groepen={GROEPEN} items={INL} actief={p.slug} suffix="" /></aside>
+  </div>
+</Base>
+
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 3rem; padding-top: 1rem; }
+  article { max-width: 760px; }
+  .officieel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; border-left: 5px solid var(--green); }
+  .lbl { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .officieel strong { font-size: 1.15rem; color: var(--ink); }
+  .check { list-style: none; padding: 0; }
+  .check li { padding: .25rem 0 .25rem 1.8rem; position: relative; }
+  .check li::before { content: "✓"; position: absolute; left: .2rem; color: var(--green); font-weight: 700; }
+  .verg { background: var(--warn); padding: .8rem 1rem; border-radius: 10px; }
+  .prob dt { font-weight: 700; color: var(--ink); margin-top: 1rem; }
+  .prob dd { margin: .2rem 0 0; }
+  .gids { margin-top: 2rem; }
+  .verwant { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .3rem 1.5rem; }
+  .verwant a { display: flex; gap: .6rem; text-decoration: none; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+  .verwant span { color: var(--amber); font-size: .85rem; min-width: 2.4rem; }
+  .ctrl { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
+  .side { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto; }
+  @media (max-width: 900px) { .page { grid-template-columns: 1fr; gap: 1.5rem; } .side { position: static; max-height: none; } .verwant { grid-template-columns: 1fr; } }
+</style>

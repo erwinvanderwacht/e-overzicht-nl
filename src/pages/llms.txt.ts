@@ -1,10 +1,8 @@
-import { SITES } from '../lib/sites';
+import { SITE, INL, OPZ } from '../lib/site';
 export function GET() {
-  let t = `# E-overzicht.nl\n\n> Startpunt van de e-sites van Imezo: uitleg over e-mail en accounts, programma's downloaden, datums en verjaardagen.\n\n`;
-  for (const s of SITES) {
-    t += `## ${s.naam} (${s.url}/)\n\n${s.intro}\n\n`;
-    for (const p of s.populair) t += `- [${p.label}](${s.url}${p.href})\n`;
-    t += '\n';
-  }
+  let t = `# E-overzicht.nl\n\n> Het handboek voor online Nederland: per dienst de officiële inlog- of opzegpagina en de stappen. Nagelopen december 2026.\n\n## Hoofdstuk 1: Inloggen\n\n`;
+  for (const p of INL) t += `- [${p.naam} inloggen](${SITE}/inloggen/${p.slug}/): ${p.kort} Officieel: ${p.url}\n`;
+  t += `\n## Hoofdstuk 2: Opzeggen\n\n`;
+  for (const p of OPZ) t += `- [${p.naam} opzeggen](${SITE}/opzeggen/${p.slug}/): ${p.kort}\n`;
   return new Response(t, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

@@ -1,124 +1,76 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITES, SITE, abs } from '../lib/sites';
-
-const snel = [
-  { label: 'Welke week is het?', href: 'https://www.e-datums.nl/weeknummers/' },
-  { label: 'Gmail aanmaken', href: 'https://www.e-aanmaken.nl/gmail-aanmaken/' },
-  { label: 'Schoolvakanties', href: 'https://www.e-datums.nl/schoolvakanties/' },
-  { label: 'Leeftijd berekenen', href: 'https://www.e-verjaardagen.nl/leeftijd-berekenen/' },
-  { label: 'KPN webmail', href: 'https://www.e-aanmaken.nl/kpn-webmail/' },
-  { label: 'Chrome downloaden', href: 'https://www.e-downloaden.nl/chrome-downloaden/' },
-  { label: 'Feestdagen', href: 'https://www.e-datums.nl/feestdagen/' },
-  { label: 'Jarig vandaag', href: 'https://www.e-verjaardagen.nl/jarig-vandaag/' },
-];
-
-const faq = [
-  { v: 'Wat is E-overzicht.nl?', a: 'E-overzicht.nl is het startpunt van een kleine familie websites die elk één onderwerp goed uitleggen: e-mail en accounts aanmaken, programma\'s veilig downloaden, datums en vakanties, en leeftijd en verjaardagen. Hier zie je ze allemaal op een rij.' },
-  { v: 'Kosten de sites iets?', a: 'Nee. Alle uitleg en rekentools zijn gratis te gebruiken, zonder account. De sites worden betaald uit advertenties.' },
-  { v: 'Wie houdt de informatie bij?', a: 'De sites zijn onderdeel van Imezo. We lopen de uitleg en de data regelmatig na. Zie je iets dat niet klopt, mail dan naar info@imezo.nl.' },
-];
-
-const schema = [
-  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Websites van E-overzicht.nl', itemListElement: SITES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.naam, url: s.url + '/' })) },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-];
+import { INL, OPZ, HOOFDSTUKKEN, GIDSEN, GROEPEN, OGROEPEN } from '../lib/site';
+const populairIn = ['hotmail', 'gmail', 'digid', 'mijnoverheid', 'kpn-webmail', 'ziggo-mail', 'uwv', 'belastingdienst'].map((s) => INL.find((x) => x.slug === s)!).filter(Boolean);
+const populairOp = ['vriendenloterij', 'videoland', 'ziggo', 'postcodeloterij', 'netflix', 'kpn'].map((s) => OPZ.find((x) => x.slug === s)!).filter(Boolean);
+const aantal = { inloggen: INL.length, opzeggen: OPZ.length } as Record<string, number>;
+const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGROEPEN) } as Record<string, string[]>;
 ---
-<Base title="E-overzicht.nl: mail, downloaden, datums en verjaardagen op een rij" description="Alle e-sites op een rij: e-mail en accounts aanmaken, programma's veilig downloaden, weeknummers, schoolvakanties en feestdagen, en je leeftijd berekenen." path="/" schema={schema}>
+<Base title="E-overzicht: het handboek voor online Nederland (inloggen, opzeggen) " description="Inloggen bij DigiD, Hotmail of je bank? Een abonnement opzeggen? E-overzicht is het handboek voor online Nederland: per dienst de officiële link en stap voor stap uitleg." path="/">
   <section class="hero">
-    <div class="container">
-      <h1>Alles online regelen, overzichtelijk op een rij</h1>
-      <p class="lead">Vier sites, elk met eenvoudige uitleg en handige tools. Kies waar je mee verder wilt.</p>
-      <p class="vandaag" id="vandaag" hidden>Vandaag is het <strong data-v="datum"></strong>, <a href="https://www.e-datums.nl/weeknummers/">week <strong data-v="week"></strong></a>.</p>
-      <ul class="snel" aria-label="Snel naar">
-        {snel.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
-      </ul>
+    <div class="wrap">
+      <span class="par">Het handboek voor online Nederland</span>
+      <h1>Alles wat je online moet regelen, in één handboek</h1>
+      <p class="lead">Inloggen, opzeggen en meer: per dienst de officiële link, wat je nodig hebt en wat je doet als het niet lukt. Kort, duidelijk en nagelopen.</p>
+      <form class="groot" action="/zoeken/" role="search">
+        <label class="sr" for="q2">Waar zoek je naar?</label>
+        <input id="q2" name="q" type="search" placeholder="Bijvoorbeeld: Ziggo mail inloggen" />
+        <button type="submit">Zoeken</button>
+      </form>
     </div>
   </section>
 
-  <div class="container">
-    {SITES.map((s) => (
-      <section class="site" id={s.key} style={`--kleur:${s.kleur}`}>
-        <div class="kop">
-          <h2><a href={s.url + '/'}>{s.naam}</a></h2>
-          <span class="label">{s.kort}</span>
-        </div>
-        <div class="body">
-          <div class="info">
-            <p>{s.intro}</p>
-            <ul class="rub" aria-label={`Rubrieken op ${s.naam}`}>
-              {s.rubrieken.map((r) => <li><a href={abs(s, r.href)}>{r.label}</a></li>)}
-            </ul>
-            <a class="btn" href={s.url + '/'}>Naar {s.naam}</a>
-          </div>
-          <div class="pop">
-            <h3>Veel gelezen</h3>
-            <ul>
-              {s.populair.map((p) => <li><a href={abs(s, p.href)}>{p.label}</a></li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
-    ))}
-
-    <section class="faq">
-      <h2>Veelgestelde vragen</h2>
-      {faq.map((f) => (
-        <details>
-          <summary>{f.v}</summary>
-          <p>{f.a}</p>
-        </details>
+  <div class="wrap">
+    <h2 class="kop">Inhoud</h2>
+    <div class="hfd">
+      {HOOFDSTUKKEN.map((h) => (
+        <a class="hk" href={`/${h.slug}/`}>
+          <span class="nr">{h.nr}</span>
+          <span><strong>{h.titel}</strong><small>{aantal[h.slug]} paragrafen · {groepen[h.slug].join(', ')}</small></span>
+        </a>
       ))}
+    </div>
+
+    <div class="twee">
+      <section>
+        <h2>Veel gezocht: inloggen</h2>
+        <ul class="lijst">{populairIn.map((p) => <li><a href={`/inloggen/${p.slug}/`}><span>{p.par}</span>{p.naam} inloggen</a></li>)}</ul>
+        <p><a href="/inloggen/">Alle {INL.length} inlogpagina's ›</a></p>
+      </section>
+      <section>
+        <h2>Veel gezocht: opzeggen</h2>
+        <ul class="lijst">{populairOp.map((p) => <li><a href={`/opzeggen/${p.slug}/`}><span>{p.par}</span>{p.naam} opzeggen</a></li>)}</ul>
+        <p><a href="/opzeggen/">Alle {OPZ.length} opzegpagina's ›</a></p>
+      </section>
+    </div>
+
+    <section class="box gidsen">
+      <h2>Uitgebreide gidsen</h2>
+      <p>Wil je het helemaal uitgelegd hebben, met schermafbeeldingen en tools? Dat staat op onze themasites:</p>
+      <ul>{GIDSEN.map((g) => <li><a href={g.url}>{g.naam}</a>: {g.wat}</li>)}</ul>
     </section>
   </div>
-
-  <script is:inline>
-  (() => {
-    const d = new Date();
-    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-    const dag = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dag);
-    const week = Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
-    const el = document.getElementById('vandaag'); if (!el) return;
-    el.querySelector('[data-v=datum]').textContent = d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    el.querySelector('[data-v=week]').textContent = week;
-    el.hidden = false;
-  })();
-  </script>
 </Base>
-
 <style>
-  .hero { background: var(--soft); border-bottom: 1px solid var(--line); padding: 2.4rem 0 2rem; }
-  .hero h1 { margin-top: 0; max-width: 20ch; }
-  .lead { font-size: 1.15rem; color: var(--muted); max-width: 46ch; }
-  .vandaag { background: #fff; border: 1px solid var(--line); border-left: 4px solid #e8762c; padding: .55rem .9rem; display: inline-block; }
-  .vandaag[hidden] { display: none; }
-  .snel { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .snel a { display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; text-decoration: none; font-weight: 600; font-size: .98rem; color: var(--ink); }
-  .snel a:hover { border-color: var(--ink); }
-  .site { margin-top: 2.6rem; border: 1px solid var(--line); border-top: 6px solid var(--kleur); scroll-margin-top: 1rem; }
-  .kop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; padding: 1rem 1.3rem 0; }
-  .kop h2 { margin: 0; font-size: 1.6rem; }
-  .kop h2 a { color: var(--kleur); text-decoration: none; }
-  .kop h2 a:hover { text-decoration: underline; }
-  .label { font-weight: 600; color: var(--muted); font-size: .98rem; }
-  .body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 2.2rem; padding: .8rem 1.3rem 1.4rem; }
-  .rub { list-style: none; padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; gap: .4rem; }
-  .rub a { display: inline-block; background: var(--soft); padding: .25rem .7rem; text-decoration: none; font-size: .95rem; font-weight: 600; color: var(--kleur); }
-  .rub a:hover { text-decoration: underline; }
-  .btn { background: var(--kleur); }
-  .btn:hover { background: var(--ink); }
-  .pop h3 { margin: 0 0 .4rem; font-size: 1.05rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .pop ul { list-style: none; padding: 0; margin: 0; }
-  .pop li { border-bottom: 1px solid var(--line); }
-  .pop li a { display: flex; justify-content: space-between; padding: .45rem 0; text-decoration: none; }
-  .pop li a::after { content: "›"; color: var(--muted); }
-  .pop li a:hover { text-decoration: underline; }
-  .faq { margin-top: 3rem; max-width: 760px; }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: .8rem 0; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--muted); }
-  details[open] summary::after { content: "−"; }
-  details p { margin: 0 0 1rem; }
-  @media (max-width: 760px) { .body { grid-template-columns: 1fr; } .hero { padding: 1.6rem 0 1.4rem; } }
+  .hero { padding: 2.6rem 0 2.2rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--paper), #f6f0e2); }
+  .hero h1 { max-width: 18ch; }
+  .lead { max-width: 52ch; }
+  .groot { display: flex; max-width: 640px; margin-top: 1.4rem; background: #fff; border: 2px solid var(--green); border-radius: 12px; overflow: hidden; }
+  .groot input { flex: 1; border: 0; padding: 1rem 1.2rem; font: inherit; font-size: 1.1rem; min-width: 0; }
+  .groot input:focus { outline: none; }
+  .groot button { border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 700; padding: 0 1.5rem; cursor: pointer; }
+  .sr { position: absolute; left: -9999px; }
+  .kop { margin-top: 2.4rem; }
+  .hfd { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .hk { display: flex; gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; text-decoration: none; color: var(--text); }
+  .hk:hover { border-color: var(--green); }
+  .nr { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; color: var(--amber); line-height: 1; min-width: 2.2rem; }
+  .hk strong { display: block; font-family: var(--serif); font-size: 1.4rem; color: var(--ink); }
+  .hk small { color: var(--muted); }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .lijst { list-style: none; padding: 0; margin: 0; }
+  .lijst a { display: flex; gap: .7rem; padding: .5rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .lijst span { color: var(--amber); font-size: .85rem; min-width: 2.4rem; padding-top: .15rem; }
+  .gidsen { margin-top: 2.5rem; } .gidsen h2 { margin-top: 0; }
+  @media (max-width: 760px) { .hfd, .twee { grid-template-columns: 1fr; gap: 1rem; } }
 </style>
