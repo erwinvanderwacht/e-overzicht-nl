@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hoofdstuk from '../../components/Hoofdstuk.astro';
+import { MAK, MGROEPEN } from '../../lib/site';
+---
+<Base title="Aanmaken: e-mailadres en accounts maken | E-overzicht" description={`Een nieuw e-mailadres, Apple- of Google-account of social media profiel maken? Per dienst de officiële aanmeldpagina en de stappen.`.slice(0, 158)} path="/aanmaken/" crumbs={[{ label: 'Handboek', href: '/' }, { label: 'Aanmaken' }]}>
+  <div class="wrap">
+    <h1>Aanmaken</h1>
+    <p class="lead">Een nieuw e-mailadres, Apple- of Google-account of social media profiel maken? Per dienst de officiële aanmeldpagina en de stappen.</p>
+    <Hoofdstuk nr={0} base="/aanmaken/" groepen={MGROEPEN} items={MAK} suffix="aanmaken" />
+  </div>
+</Base>

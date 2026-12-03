@@ -1,0 +1,8 @@
+---
+import Gids from '../../components/Gids.astro';
+import { AAN, AGROEPEN } from '../../lib/site';
+export function getStaticPaths() { return AAN.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const verwant = AAN.filter((x) => x.groep === p.groep && x.slug !== p.slug).slice(0, 6).map((v) => ({ href: `/aanvragen/${v.slug}/`, label: v.titel }));
+---
+<Gids hoofdstuk="Aanvragen" base="/aanvragen/" slug={p.slug} groepLabel={AGROEPEN[p.groep]} h1={p.titel} title={`${p.titel}: voorwaarden en stappen (2026) | E-overzicht`} kort={p.kort} url={p.url} urlLabel={p.urlLabel} knop={`Naar ${p.instantie}`} feiten={p.feiten} nodig={p.nodig} stappen={p.stappen} letop={p.letop} faq={p.faq} verwant={verwant} bron={`Bedragen en voorwaarden komen van ${p.instantie} en kunnen jaarlijks veranderen.`} />

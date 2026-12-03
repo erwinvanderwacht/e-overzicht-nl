@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hoofdstuk from '../../components/Hoofdstuk.astro';
+import { DWN, DGROEPEN } from '../../lib/site';
+---
+<Base title="Downloaden: apps, programma's en documenten | E-overzicht" description={`Veilig downloaden via de officiële pagina: van WhatsApp en Chrome tot je inkomensverklaring en UWV verzekeringsbericht.`.slice(0, 158)} path="/downloaden/" crumbs={[{ label: 'Handboek', href: '/' }, { label: 'Downloaden' }]}>
+  <div class="wrap">
+    <h1>Downloaden</h1>
+    <p class="lead">Veilig downloaden via de officiële pagina: van WhatsApp en Chrome tot je inkomensverklaring en UWV verzekeringsbericht.</p>
+    <Hoofdstuk nr={0} base="/downloaden/" groepen={DGROEPEN} items={DWN} suffix="downloaden" />
+  </div>
+</Base>

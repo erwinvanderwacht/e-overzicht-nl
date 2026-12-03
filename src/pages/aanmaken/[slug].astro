@@ -1,0 +1,9 @@
+---
+import Gids from '../../components/Gids.astro';
+import { MAK, MGROEPEN } from '../../lib/site';
+export function getStaticPaths() { return MAK.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const verwant = MAK.filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.groep === p.groep) - Number(a.groep === p.groep)).slice(0, 6).map((v) => ({ href: `/aanmaken/${v.slug}/`, label: v.titel }));
+const faq = [...p.faq, { v: `Is een ${p.naam}-account gratis?`, a: p.slug === 'paypal' ? 'Een privérekening bij PayPal is gratis. Je betaalt soms kosten bij betalingen in vreemde valuta of als je geld ontvangt voor verkopen.' : `Ja, een ${p.naam}-account aanmaken is gratis. Alleen extra opslag of een abonnement kost geld.` }];
+---
+<Gids hoofdstuk="Aanmaken" base="/aanmaken/" slug={p.slug} groepLabel={MGROEPEN[p.groep]} h1={p.titel} title={`${p.titel}: in een paar minuten geregeld | E-overzicht`} kort={p.kort} url={p.url} urlLabel={p.urlLabel} knop="Naar de aanmeldpagina" nodig={p.nodig} stappen={p.stappen} tips={p.tips} faq={faq} verwant={verwant} />

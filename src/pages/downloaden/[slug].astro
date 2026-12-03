@@ -1,0 +1,10 @@
+---
+import Gids from '../../components/Gids.astro';
+import { DWN, DGROEPEN } from '../../lib/site';
+export function getStaticPaths() { return DWN.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const verwant = DWN.filter((x) => x.groep === p.groep && x.slug !== p.slug).slice(0, 6).map((v) => ({ href: `/downloaden/${v.slug}/`, label: v.titel }));
+const doc = p.groep === 'documenten';
+const faq = doc ? p.faq : [...p.faq, { v: `Is het veilig om ${p.naam} te downloaden?`, a: `Ja, als je het downloadt via de officiële pagina (${p.urlLabel}) of de App Store en Google Play. Downloadsites van derden voegen soms reclame of schadelijke software toe.` }];
+---
+<Gids hoofdstuk="Downloaden" base="/downloaden/" slug={p.slug} groepLabel={DGROEPEN[p.groep]} h1={p.titel} title={`${p.titel}: officiële link en uitleg | E-overzicht`} kort={p.kort} url={p.url} urlLabel={p.urlLabel} knop={doc ? 'Naar de officiële pagina' : 'Naar de download'} feiten={p.feiten} stappen={p.stappen} tips={p.tips} faq={faq} verwant={verwant} />

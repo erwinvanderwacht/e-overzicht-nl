@@ -1,5 +1,5 @@
 ---
-interface Props { nr: number; base: string; groepen: Record<string, string>; items: { slug: string; naam: string; groep: string; par: string; kort: string }[]; suffix: string }
+interface Props { nr: number; base: string; groepen: Record<string, string>; items: { slug: string; naam: string; groep: string; kort: string; titel?: string }[]; suffix: string }
 const { nr, base, groepen, items, suffix } = Astro.props;
 ---
 {Object.entries(groepen).map(([g, label]) => {
@@ -7,7 +7,7 @@ const { nr, base, groepen, items, suffix } = Astro.props;
   return lijst.length > 0 && (
     <section class="hs">
       <h2>{label}</h2>
-      <ul>{lijst.map((i) => <li><a href={`${base}${i.slug}/`}><span class="t"><strong>{`${i.naam} ${suffix}`}</strong><small>{i.kort.split('. ')[0]}.</small></span></a></li>)}</ul>
+      <ul>{lijst.map((i) => <li><a href={`${base}${i.slug}/`}><span class="t"><strong>{i.titel ?? `${i.naam} ${suffix}`}</strong><small>{i.kort.split('. ')[0]}.</small></span></a></li>)}</ul>
     </section>
   );
 })}

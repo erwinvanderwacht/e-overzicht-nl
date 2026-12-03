@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Rail from '../../components/Rail.astro';
+import { DAT, TGROEPEN, AD_SLOT_RAIL, GECONTROLEERD } from '../../lib/site';
+import { feestdagen, vrijeDagen, weken, zomertijd, pasen, plus, nl, nlKort, dag, isoWeek, d } from '../../lib/kalender';
+import { SCHOOLJAREN, SOORTEN, SOORT_NAAM, REGIO, REGIO_INFO, ADVIES, MEI_EXTRA } from '../../data/vakanties';
+
+export function getStaticPaths() { return DAT.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const JAREN = [2026, 2027, 2028, 2029, 2030];
+const D = (s: string) => new Date(s + 'T00:00:00Z');
+const kap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+let faq: { v: string; a: string }[] = [];
+if (p.soort === 'weeknummer') faq = [
+  { v: 'Hoe worden weeknummers geteld?', a: 'Volgens de ISO-norm: een week begint op maandag en week 1 is de week waarin de eerste donderdag van het jaar valt. Daardoor kan 1 januari nog in week 52 of 53 van het vorige jaar vallen.' },
+  { v: `Heeft ${p.jaar} 52 of 53 weken?`, a: `${p.jaar} heeft ${weken(p.jaar!).length} weken.` },
+];
+if (p.soort === 'feestdagen') faq = [
+  { v: 'Heb ik vrij op alle officiële feestdagen?', a: 'Niet automatisch. De wet noemt de feestdagen, maar of je vrij bent staat in je cao of arbeidscontract. Dat geldt vooral voor Bevrijdingsdag.' },
+  { v: 'Is Goede Vrijdag een vrije dag?', a: 'Nee, Goede Vrijdag is geen officiële vrije dag. Sommige werkgevers en scholen geven wel vrij.' },
+];
+if (p.soort === 'zomertijd') faq = [
+  { v: 'Gaat de klok vooruit of achteruit?', a: 'In maart gaat de klok een uur vooruit (van 2.00 naar 3.00 uur): je slaapt een uur korter. In oktober gaat hij een uur terug (van 3.00 naar 2.00 uur).' },
+  { v: 'Wordt de zomertijd afgeschaft?', a: 'Er is in Europa over gesproken, maar er is nog geen besluit. Voorlopig blijft de klok twee keer per jaar verzetten.' },
+];
+if (p.soort === 'pasen') faq = [
+  { v: 'Waarom valt Pasen steeds op een andere datum?', a: 'Pasen is de eerste zondag na de eerste volle maan in de lente (vanaf 21 maart). Daardoor valt Pasen altijd tussen 22 maart en 25 april.' },
+];
+if (p.soort === 'vakanties') faq = [
+  { v: 'Welke vakanties zijn verplicht?', a: 'De kerst-, mei- en zomervakantie liggen vast. De herfst- en voorjaarsvakantie zijn een advies van de overheid: scholen mogen daarvan afwijken.' },
+  { v: 'In welke regio woon ik?', a: 'Dat hangt af van je gemeente. Kijk hieronder bij de indeling per regio of in de schoolgids van je school.' },
+];
+const schema = faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
+const nu = isoWeek(d(2026, 12, 3));
+const verwant = DAT.filter((x) => x.slug !== p.slug);
+---
+<Base title={`${p.titel} | E-overzicht`} description={p.kort.slice(0, 158)} path={`/datums/${p.slug}/`} schema={schema} crumbs={[{ label: 'Handboek', href: '/' }, { label: 'Datums', href: '/datums/' }, { label: p.naam }]}>
+  <div class:list={["wrap", "page", { metrail: AD_SLOT_RAIL }]}>
+    <article>
+      <span class="par">{TGROEPEN[p.groep]}</span>
+      <h1>{p.titel}</h1>
+      <p class="lead">{p.kort}</p>
+
+      {p.soort === 'weeknummer' && (<>
+        {p.jaar === 2026 && <div class="box nu"><span class="lbl">Op {nl(d(2026, 12, 3))}</span><strong>{`Week ${nu.week}`}</strong></div>}
+        <table><thead><tr><th>Week</th><th>Maandag</th><th>Zondag</th></tr></thead>
+        <tbody>{weken(p.jaar!).map((w) => <tr><td><strong>{`Week ${w.nr}`}</strong></td><td>{nl(w.van)}</td><td>{nl(w.tot)}</td></tr>)}</tbody></table>
+      </>)}
+
+      {p.soort === 'feestdagen' && (<>
+        <h2>{`Officiële vrije dagen ${p.jaar}`}</h2>
+        <table><thead><tr><th>Feestdag</th><th>Dag</th><th>Datum</th></tr></thead>
+        <tbody>{vrijeDagen(p.jaar!).map((f) => <tr><td><strong>{f.naam}</strong>{f.noot && <small class="noot">{f.noot}</small>}</td><td>{kap(dag(f.datum))}</td><td>{nl(f.datum)}</td></tr>)}</tbody></table>
+        <h2>{`Alle feest- en gedenkdagen ${p.jaar}`}</h2>
+        <table><thead><tr><th>Dag</th><th>Datum</th><th>Vrij</th></tr></thead>
+        <tbody>{feestdagen(p.jaar!).map((f) => <tr><td><strong>{f.naam}</strong><small class="noot">{f.uitleg}</small></td><td>{`${dag(f.datum)} ${nlKort(f.datum)}`}</td><td>{f.vrij ? 'Ja' : 'Nee'}</td></tr>)}</tbody></table>
+      </>)}
+
+      {p.soort === 'pasen' && (
+        <table><thead><tr><th>Jaar</th><th>Pasen</th><th>Hemelvaart</th><th>Pinksteren</th></tr></thead>
+        <tbody>{JAREN.map((y) => { const pa = pasen(y); return <tr><td><strong>{y}</strong></td><td>{`${nlKort(pa)} en ${nlKort(plus(pa, 1))}`}</td><td>{nlKort(plus(pa, 39))}</td><td>{`${nlKort(plus(pa, 49))} en ${nlKort(plus(pa, 50))}`}</td></tr>; })}</tbody></table>
+      )}
+
+      {p.soort === 'zomertijd' && (
+        <table><thead><tr><th>Jaar</th><th>Zomertijd (klok vooruit)</th><th>Wintertijd (klok terug)</th></tr></thead>
+        <tbody>{JAREN.map((y) => { const z = zomertijd(y); return <tr><td><strong>{y}</strong></td><td>{`zondag ${nlKort(z.start)}, 2.00 wordt 3.00 uur`}</td><td>{`zondag ${nlKort(z.eind)}, 3.00 wordt 2.00 uur`}</td></tr>; })}</tbody></table>
+      )}
+
+      {p.soort === 'vakanties' && (<>
+        <table><thead><tr><th>Vakantie</th>{REGIO.map((r) => <th>{REGIO_INFO[r].naam}</th>)}</tr></thead>
+        <tbody>{SOORTEN.map((s) => <tr><td><strong>{SOORT_NAAM[s]}</strong>{ADVIES.includes(s) && <small class="noot">adviesdatum</small>}</td>{REGIO.map((r) => { const [v, t] = SCHOOLJAREN[p.schooljaar!][s][r]; return <td>{`${nlKort(D(v))} t/m ${nlKort(D(t))}`}</td>; })}</tr>)}</tbody></table>
+        {MEI_EXTRA[p.schooljaar!] && <p class="klein">{`Sommige scholen hebben de meivakantie een week later: ${nlKort(D(MEI_EXTRA[p.schooljaar!][0]))} t/m ${nlKort(D(MEI_EXTRA[p.schooljaar!][1]))}. Kijk in de schoolgids.`}</p>}
+        <h2>Welke regio ben ik?</h2>
+        <dl class="regio">{REGIO.map((r) => <><dt>{REGIO_INFO[r].naam}</dt><dd>{`${REGIO_INFO[r].provincies}. ${REGIO_INFO[r].uitzonderingen}`}</dd></>)}</dl>
+      </>)}
+
+      <Faq items={faq} />
+      <section><h2>Ook in dit hoofdstuk</h2><ul class="verwant">{verwant.map((v) => <li><a href={`/datums/${v.slug}/`}>{v.naam}</a></li>)}</ul></section>
+      <p class="ctrl">{`Laatst gecontroleerd: ${GECONTROLEERD}.${p.soort === 'vakanties' ? ' Bron: Rijksoverheid (ministerie van OCW).' : ''}`}</p>
+    </article>
+    <Rail />
+  </div>
+</Base>
+<style>
+  .page { padding-top: 16px; }
+  .metrail { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
+  @media (max-width: 1000px) { .metrail { grid-template-columns: 1fr; } }
+  article { max-width: 740px; }
+  .nu { margin: 24px 0; border-left: 3px solid var(--accent); }
+  .nu strong { font-size: 1.6rem; color: var(--ink); }
+  .lbl { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .noot { display: block; color: var(--muted); font-size: .82rem; font-weight: 400; }
+  .klein { font-size: .9rem; color: var(--muted); }
+  .regio dt { font-weight: 600; color: var(--ink); margin-top: 16px; }
+  .regio dd { margin: 4px 0 0; }
+  .verwant { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; border-top: 1px solid var(--line); }
+  .verwant a { display: flex; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .ctrl { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  @media (max-width: 760px) { .verwant { grid-template-columns: 1fr; } table { font-size: .88rem; } }
+</style>

@@ -1,0 +1,150 @@
+// Hoofdstuk Downloaden. Downloadpagina's nagelopen op 3 december 2026.
+import type { QA } from './inloggen';
+
+export interface Download {
+  slug: string; naam: string; titel: string; groep: 'apps' | 'media' | 'documenten';
+  kort: string; url: string; urlLabel: string;
+  feiten: [string, string][]; stappen: string[]; tips: string[]; faq: QA[];
+}
+
+export const DOWNLOADEN: Download[] = [
+  {
+    slug: 'whatsapp', naam: 'WhatsApp', titel: 'WhatsApp downloaden', groep: 'apps',
+    kort: 'WhatsApp download je gratis uit de App Store of Google Play. Voor je computer is er WhatsApp voor Windows en Mac, en WhatsApp Web in de browser.',
+    url: 'https://www.whatsapp.com/download', urlLabel: 'whatsapp.com/download',
+    feiten: [['Prijs', 'Gratis'], ['Telefoon', 'iPhone en Android'], ['Computer', 'Windows, Mac en WhatsApp Web']],
+    stappen: ['Open de App Store (iPhone) of Google Play (Android).', 'Zoek op WhatsApp Messenger van WhatsApp LLC.', 'Tik op Installeren en open de app.', 'Vul je telefoonnummer in en bevestig met de sms-code.', 'Zet eventueel je back-up terug uit iCloud of Google Drive.'],
+    tips: ['Op de computer koppel je WhatsApp door met je telefoon de QR-code te scannen via Instellingen, Gekoppelde apparaten.'],
+    faq: [{ v: 'Kost WhatsApp geld?', a: 'Nee, de app en berichten zijn gratis. Je gebruikt alleen je internetbundel of wifi.' }],
+  },
+  {
+    slug: 'chrome', naam: 'Google Chrome', titel: 'Google Chrome downloaden', groep: 'apps',
+    kort: 'Google Chrome download je gratis via google.com/chrome. Het installatiebestand kiest zelf de juiste versie voor Windows of Mac.',
+    url: 'https://www.google.com/chrome/', urlLabel: 'google.com/chrome',
+    feiten: [['Prijs', 'Gratis'], ['Systemen', 'Windows, Mac, Linux, iPhone, Android']],
+    stappen: ['Ga naar google.com/chrome.', 'Klik op Chrome downloaden.', 'Open het gedownloade bestand en volg de installatie.', 'Log eventueel in met je Google-account om bladwijzers en wachtwoorden te synchroniseren.'],
+    tips: ['Download Chrome alleen via google.com. Andere sites bundelen soms extra software.'],
+    faq: [],
+  },
+  {
+    slug: 'firefox', naam: 'Firefox', titel: 'Firefox downloaden', groep: 'apps',
+    kort: 'Firefox is de gratis browser van Mozilla. Je downloadt de Nederlandse versie op mozilla.org/nl/firefox.',
+    url: 'https://www.mozilla.org/nl/firefox/new/', urlLabel: 'mozilla.org/nl/firefox',
+    feiten: [['Prijs', 'Gratis'], ['Systemen', 'Windows, Mac, Linux, iPhone, Android']],
+    stappen: ['Ga naar mozilla.org/nl/firefox/new.', 'Klik op Firefox downloaden.', 'Open het bestand en volg de installatie.'],
+    tips: ['Bij de installatie kun je je bladwijzers en wachtwoorden uit Chrome of Edge overnemen.'],
+    faq: [],
+  },
+  {
+    slug: 'microsoft-office', naam: 'Microsoft Office', titel: 'Microsoft Office (Word, Excel) downloaden', groep: 'apps',
+    kort: 'Word, Excel en PowerPoint download je via je Microsoft 365-account. Zonder abonnement gebruik je de gratis webversies op microsoft365.com.',
+    url: 'https://www.microsoft365.com/', urlLabel: 'microsoft365.com',
+    feiten: [['Prijs', 'Abonnement, of gratis in de browser'], ['Systemen', 'Windows, Mac, iPhone, Android']],
+    stappen: ['Ga naar microsoft365.com en log in met je Microsoft-account.', 'Klik op Apps installeren.', 'Open het installatiebestand. Word, Excel, PowerPoint en Outlook worden samen geïnstalleerd.'],
+    tips: ['Studenten krijgen vaak gratis Office via hun school of universiteit.', 'Download Office nooit van andere sites: dat zijn vaak illegale of besmette versies.'],
+    faq: [{ v: 'Kan ik Word gratis gebruiken?', a: 'Ja, in de browser via microsoft365.com met een gratis Microsoft-account. De apps op de telefoon zijn ook gratis voor basisgebruik.' }],
+  },
+  {
+    slug: 'teams', naam: 'Microsoft Teams', titel: 'Microsoft Teams downloaden', groep: 'apps',
+    kort: 'Microsoft Teams download je gratis op de site van Microsoft of in de app-winkel van je telefoon. Je kunt ook meedoen aan een vergadering in de browser.',
+    url: 'https://www.microsoft.com/nl-nl/microsoft-teams/download-app', urlLabel: 'microsoft.com/microsoft-teams',
+    feiten: [['Prijs', 'Gratis app'], ['Systemen', 'Windows, Mac, iPhone, Android']],
+    stappen: ['Ga naar de downloadpagina van Teams.', 'Kies Downloaden voor je computer, of zoek Microsoft Teams in je app-winkel.', 'Installeer en log in met je werk- of privéaccount.'],
+    tips: ['Een uitnodiging voor een vergadering kun je ook openen in Chrome of Edge, zonder installatie.'],
+    faq: [],
+  },
+  {
+    slug: 'zoom', naam: 'Zoom', titel: 'Zoom downloaden', groep: 'apps',
+    kort: 'De Zoom-app download je gratis op zoom.us/download. Meedoen aan een vergadering kan ook in de browser.',
+    url: 'https://zoom.us/download', urlLabel: 'zoom.us/download',
+    feiten: [['Prijs', 'Gratis app'], ['Systemen', 'Windows, Mac, iPhone, Android']],
+    stappen: ['Ga naar zoom.us/download.', 'Download Zoom Workplace voor je computer.', 'Installeer en klik op Deelnemen aan een vergadering of log in.'],
+    tips: [],
+    faq: [],
+  },
+  {
+    slug: 'adobe-reader', naam: 'Adobe Acrobat Reader', titel: 'Adobe Reader downloaden (pdf openen)', groep: 'apps',
+    kort: 'Adobe Acrobat Reader is het gratis programma om pdf-bestanden te openen, te printen en te ondertekenen. Je downloadt het op get.adobe.com/nl/reader.',
+    url: 'https://get.adobe.com/nl/reader/', urlLabel: 'get.adobe.com/nl/reader',
+    feiten: [['Prijs', 'Gratis'], ['Systemen', 'Windows, Mac, iPhone, Android']],
+    stappen: ['Ga naar get.adobe.com/nl/reader.', 'Vink eventuele extra aanbiedingen uit.', 'Klik op Downloaden en installeer het bestand.'],
+    tips: ['Voor alleen lezen is Reader niet nodig: Chrome, Edge en Safari openen pdf\'s ook.'],
+    faq: [],
+  },
+  {
+    slug: 'vlc', naam: 'VLC media player', titel: 'VLC media player downloaden', groep: 'media',
+    kort: 'VLC is een gratis videospeler die bijna elk bestand afspeelt. Je downloadt hem op videolan.org.',
+    url: 'https://www.videolan.org/vlc/', urlLabel: 'videolan.org/vlc',
+    feiten: [['Prijs', 'Gratis, zonder reclame'], ['Systemen', 'Windows, Mac, Linux, iPhone, Android']],
+    stappen: ['Ga naar videolan.org/vlc.', 'Klik op Download VLC.', 'Installeer en open je videobestand met VLC.'],
+    tips: ['Let op nepsites met VLC in de naam: de echte site is videolan.org.'],
+    faq: [],
+  },
+  {
+    slug: 'spotify', naam: 'Spotify', titel: 'Spotify downloaden', groep: 'media',
+    kort: 'Spotify download je gratis voor je computer op spotify.com/nl/download of in de app-winkel. Muziek offline opslaan kan alleen met Premium.',
+    url: 'https://www.spotify.com/nl/download/', urlLabel: 'spotify.com/nl/download',
+    feiten: [['App', 'Gratis'], ['Offline luisteren', 'Alleen met Premium']],
+    stappen: ['Ga naar spotify.com/nl/download of open je app-winkel.', 'Installeer Spotify en log in.', 'Met Premium: open een playlist en zet Downloaden aan.'],
+    tips: [],
+    faq: [],
+  },
+  {
+    slug: 'netflix', naam: 'Netflix', titel: 'Netflix films downloaden (offline kijken)', groep: 'media',
+    kort: 'Netflix-films en series download je in de Netflix-app op je telefoon, tablet of Windows-computer om offline te kijken. Niet elke titel kan worden gedownload.',
+    url: 'https://www.netflix.com/nl/', urlLabel: 'netflix.com',
+    feiten: [['Waar', 'Netflix-app op telefoon, tablet, Windows'], ['Niet', 'In de browser en op Mac']],
+    stappen: ['Open de Netflix-app.', 'Kies een film of aflevering.', 'Tik op het downloadpictogram.', 'Je vindt de download onder Mijn Netflix, Downloads.'],
+    tips: ['Bij het abonnement met reclame zijn downloads beperkt.'],
+    faq: [],
+  },
+  {
+    slug: 'youtube', naam: 'YouTube', titel: 'YouTube-video downloaden: wat mag wel', groep: 'media',
+    kort: 'Video\'s van YouTube download je officieel alleen in de YouTube-app met YouTube Premium. Externe downloadsites zijn volgens de voorwaarden van YouTube niet toegestaan en zitten vaak vol reclame of malware.',
+    url: 'https://www.youtube.com/premium', urlLabel: 'youtube.com/premium',
+    feiten: [['Officieel', 'Met YouTube Premium, in de app'], ['Externe sites', 'Niet toegestaan, risico op malware']],
+    stappen: ['Neem YouTube Premium of start de proefperiode.', 'Open de video in de YouTube-app.', 'Tik onder de video op Downloaden.', 'Je vindt hem terug onder Jij, Downloads.'],
+    tips: ['Een video van jezelf download je altijd zelf via YouTube Studio.'],
+    faq: [{ v: 'Mag ik een YouTube-video downloaden met een website?', a: 'De voorwaarden van YouTube verbieden dat, tenzij YouTube zelf een downloadknop aanbiedt. Gebruik de Premium-download of YouTube Studio voor je eigen video\'s.' }],
+  },
+  {
+    slug: 'inkomensverklaring', naam: 'Inkomensverklaring', titel: 'Inkomensverklaring downloaden (IB60)', groep: 'documenten',
+    kort: 'Je inkomensverklaring (IB60) download je in Mijn Belastingdienst met DigiD. Je hebt hem vaak nodig voor een hypotheek of huurwoning.',
+    url: 'https://mijn.belastingdienst.nl/', urlLabel: 'mijn.belastingdienst.nl',
+    feiten: [['Inloggen', 'DigiD'], ['Formaat', 'Pdf'], ['Wanneer', 'Na je aangifte, of vanaf maart als je geen aangifte hoeft te doen']],
+    stappen: ['Log in op Mijn Belastingdienst met DigiD.', 'Kies bij het juiste jaar Inkomensverklaring downloaden.', 'Sla de pdf op of print hem.'],
+    tips: ['Heb je net aangifte gedaan, dan staat de verklaring met je inkomen er meestal binnen een week.', 'Een kopie van je aanslag inkomstenbelasting is voor veel instanties ook goed.'],
+    faq: [{ v: 'Heb ik geen inkomen, kan ik dan een inkomensverklaring krijgen?', a: 'Ja, maar die kun je pas vanaf juni van het jaar daarna downloaden.' }],
+  },
+  {
+    slug: 'uwv-verzekeringsbericht', naam: 'UWV verzekeringsbericht', titel: 'UWV verzekeringsbericht downloaden', groep: 'documenten',
+    kort: 'Je verzekeringsbericht toont al je banen en uitkeringen die bij UWV bekend zijn. Je downloadt het als pdf in Mijn UWV met DigiD.',
+    url: 'https://www.uwv.nl/nl/verzekeringsbericht', urlLabel: 'uwv.nl/verzekeringsbericht',
+    feiten: [['Inloggen', 'DigiD'], ['Formaat', 'Pdf'], ['Gebruik', 'Huurwoning, WW-aanvraag, controle arbeidsverleden']],
+    stappen: ['Ga naar uwv.nl/verzekeringsbericht en log in met DigiD.', 'Controleer je werkgevers en periodes.', 'Klik op Downloaden om de pdf op te slaan.'],
+    tips: ['Klopt er iets niet? Geef het via Mijn UWV door, want het telt mee voor je WW-rechten.'],
+    faq: [],
+  },
+  {
+    slug: 'pensioenoverzicht', naam: 'Pensioenoverzicht', titel: 'Pensioenoverzicht downloaden', groep: 'documenten',
+    kort: 'Op mijnpensioenoverzicht.nl zie je je AOW en alle opgebouwde pensioenen bij elkaar. Je logt in met DigiD en kunt het overzicht downloaden.',
+    url: 'https://www.mijnpensioenoverzicht.nl/', urlLabel: 'mijnpensioenoverzicht.nl',
+    feiten: [['Inloggen', 'DigiD'], ['Toont', 'AOW plus pensioen van alle werkgevers']],
+    stappen: ['Ga naar mijnpensioenoverzicht.nl en log in met DigiD.', 'Bekijk je verwachte pensioen per jaar.', 'Download het overzicht als pdf voor je hypotheekadviseur of financieel planner.'],
+    tips: [],
+    faq: [],
+  },
+  {
+    slug: 'europees-schadeformulier', naam: 'Europees schadeformulier', titel: 'Europees schadeformulier downloaden', groep: 'documenten',
+    kort: 'Het Europees schadeformulier (aanrijdingsformulier) krijg je van je autoverzekeraar. Kwijt? Download het als pdf op de site van je verzekeraar of vul het digitaal in via hun app.',
+    url: 'https://www.consumentenbond.nl/autoverzekering/europees-schadeformulier', urlLabel: 'consumentenbond.nl (uitleg en download)',
+    feiten: [['Geldig', 'In heel Europa, zelfde indeling in elke taal'], ['Digitaal', 'Via de app of site van je verzekeraar']],
+    stappen: ['Kijk eerst op de site of in de app van je eigen autoverzekeraar.', 'Download het formulier en print het dubbelzijdig.', 'Leg een exemplaar in je auto.', 'Vul bij een aanrijding de voorkant samen met de tegenpartij in en laat beiden tekenen.'],
+    tips: ['Je verzekeraar heeft vaak een snellere online schademelding.', 'Teken niets wat niet klopt; vul bij twijfel de achterkant thuis aan.'],
+    faq: [{ v: 'Is een oud schadeformulier nog geldig?', a: 'Ja. Er is een nieuwere versie met een extra vraag, maar oudere formulieren kun je gewoon blijven gebruiken.' }],
+  },
+];
+
+export const DGROEPEN: Record<Download['groep'], string> = {
+  apps: 'Programma\'s en apps', media: 'Muziek en video', documenten: 'Officiële documenten',
+};

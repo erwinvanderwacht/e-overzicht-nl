@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hoofdstuk from '../../components/Hoofdstuk.astro';
+import { AAN, AGROEPEN } from '../../lib/site';
+---
+<Base title="Aanvragen: toeslagen, uitkering, paspoort en DigiD | E-overzicht" description={`Huurtoeslag, WW, AOW, paspoort of DigiD aanvragen? Per onderwerp de voorwaarden, wat je nodig hebt en de stappen, met de officiële link van de instantie.`.slice(0, 158)} path="/aanvragen/" crumbs={[{ label: 'Handboek', href: '/' }, { label: 'Aanvragen' }]}>
+  <div class="wrap">
+    <h1>Aanvragen</h1>
+    <p class="lead">Huurtoeslag, WW, AOW, paspoort of DigiD aanvragen? Per onderwerp de voorwaarden, wat je nodig hebt en de stappen, met de officiële link van de instantie.</p>
+    <Hoofdstuk nr={0} base="/aanvragen/" groepen={AGROEPEN} items={AAN} suffix="aanvragen" />
+  </div>
+</Base>

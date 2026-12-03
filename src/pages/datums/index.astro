@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hoofdstuk from '../../components/Hoofdstuk.astro';
+import { DAT, TGROEPEN } from '../../lib/site';
+---
+<Base title="Datums: weeknummers, feestdagen en schoolvakanties | E-overzicht" description={`Welke week is het, wanneer is Pasen en wanneer zijn de schoolvakanties? Alle data overzichtelijk in tabellen.`.slice(0, 158)} path="/datums/" crumbs={[{ label: 'Handboek', href: '/' }, { label: 'Datums' }]}>
+  <div class="wrap">
+    <h1>Datums</h1>
+    <p class="lead">Welke week is het, wanneer is Pasen en wanneer zijn de schoolvakanties? Alle data overzichtelijk in tabellen.</p>
+    <Hoofdstuk nr={0} base="/datums/" groepen={TGROEPEN} items={DAT} suffix="" />
+  </div>
+</Base>

@@ -1,16 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { INL, OPZ, HOOFDSTUKKEN, GROEPEN, OGROEPEN } from '../lib/site';
+import { INL, OPZ, AAN, MAK, DWN, DAT, HOOFDSTUKKEN, GROEPEN, OGROEPEN, AGROEPEN, MGROEPEN, DGROEPEN, TGROEPEN } from '../lib/site';
 const populairIn = ['hotmail', 'gmail', 'digid', 'mijnoverheid', 'kpn-webmail', 'ziggo-mail', 'uwv', 'belastingdienst'].map((s) => INL.find((x) => x.slug === s)!).filter(Boolean);
 const populairOp = ['vriendenloterij', 'videoland', 'ziggo', 'postcodeloterij', 'netflix', 'kpn'].map((s) => OPZ.find((x) => x.slug === s)!).filter(Boolean);
-const aantal = { inloggen: INL.length, opzeggen: OPZ.length } as Record<string, number>;
-const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGROEPEN) } as Record<string, string[]>;
+const aantal = { inloggen: INL.length, opzeggen: OPZ.length, aanvragen: AAN.length, aanmaken: MAK.length, downloaden: DWN.length, datums: DAT.length } as Record<string, number>;
+const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGROEPEN), aanvragen: Object.values(AGROEPEN), aanmaken: Object.values(MGROEPEN), downloaden: Object.values(DGROEPEN), datums: Object.values(TGROEPEN) } as Record<string, string[]>;
+const populairAan = ['digid', 'huurtoeslag', 'zorgtoeslag', 'paspoort', 'ww-uitkering', 'vog'].map((s) => AAN.find((x) => x.slug === s)!).filter(Boolean);
+const populairMak = ['gmail', 'outlook', 'apple-account', 'email', 'paypal', 'instagram'].map((s) => MAK.find((x) => x.slug === s)!).filter(Boolean);
+const populairDwn = ['inkomensverklaring', 'uwv-verzekeringsbericht', 'europees-schadeformulier', 'whatsapp', 'youtube', 'adobe-reader'].map((s) => DWN.find((x) => x.slug === s)!).filter(Boolean);
 ---
-<Base title="E-overzicht: het handboek voor online Nederland (inloggen, opzeggen) " description="Inloggen bij DigiD, Hotmail of je bank? Een abonnement opzeggen? E-overzicht is het handboek voor online Nederland: per dienst de officiële link en stap voor stap uitleg." path="/">
+<Base title="E-overzicht: het handboek voor online Nederland" description="Inloggen bij DigiD, Hotmail of je bank? Een abonnement opzeggen? E-overzicht is het handboek voor online Nederland: per dienst de officiële link en stap voor stap uitleg." path="/">
   <section class="hero">
     <div class="wrap">
             <h1>Alles wat je online moet regelen, in één handboek</h1>
-      <p class="lead">Inloggen, opzeggen en meer: per dienst de officiële link, wat je nodig hebt en wat je doet als het niet lukt. Kort, duidelijk en nagelopen.</p>
+      <p class="lead">Inloggen, opzeggen, aanvragen, aanmaken en downloaden: per onderwerp de officiële link, wat je nodig hebt en wat je doet als het niet lukt. Kort, duidelijk en nagelopen.</p>
       <form class="groot" action="/zoeken/" role="search">
         <label class="sr" for="q2">Waar zoek je naar?</label>
         <input id="q2" name="q" type="search" placeholder="Bijvoorbeeld: Ziggo mail inloggen" />
@@ -40,6 +43,26 @@ const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGRO
         <ul class="lijst">{populairOp.map((p) => <li><a href={`/opzeggen/${p.slug}/`}>{`${p.naam} opzeggen`}</a></li>)}</ul>
         <p><a href="/opzeggen/">{`Alle ${OPZ.length} opzegpagina's`} ›</a></p>
       </section>
+      <section>
+        <h2>Veel gezocht: aanvragen</h2>
+        <ul class="lijst">{populairAan.map((p) => <li><a href={`/aanvragen/${p.slug}/`}>{p.titel}</a></li>)}</ul>
+        <p><a href="/aanvragen/">{`Alles over aanvragen`} ›</a></p>
+      </section>
+      <section>
+        <h2>Veel gezocht: aanmaken</h2>
+        <ul class="lijst">{populairMak.map((p) => <li><a href={`/aanmaken/${p.slug}/`}>{p.titel}</a></li>)}</ul>
+        <p><a href="/aanmaken/">{`Alles over aanmaken`} ›</a></p>
+      </section>
+      <section>
+        <h2>Veel gezocht: downloaden</h2>
+        <ul class="lijst">{populairDwn.map((p) => <li><a href={`/downloaden/${p.slug}/`}>{p.titel}</a></li>)}</ul>
+        <p><a href="/downloaden/">{`Alles over downloaden`} ›</a></p>
+      </section>
+      <section>
+        <h2>Datums</h2>
+        <ul class="lijst">{DAT.map((p) => <li><a href={`/datums/${p.slug}/`}>{p.naam}</a></li>)}</ul>
+        <p><a href="/datums/">{`Alle datums`} ›</a></p>
+      </section>
     </div>
 
   </div>
@@ -53,7 +76,8 @@ const groepen = { inloggen: Object.values(GROEPEN), opzeggen: Object.values(OGRO
   .groot button { border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 600; padding: 0 24px; cursor: pointer; }
   .sr { position: absolute; left: -9999px; }
   .kop { margin-top: 40px; }
-  .hfd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hfd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 1000px) { .hfd { grid-template-columns: 1fr 1fr; } }
   .hk { display: flex; gap: 16px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--r); padding: 20px 24px; text-decoration: none; color: var(--text); }
   .hk:hover { border-color: var(--ink); }
   .hk strong { display: block; font-size: 1.2rem; color: var(--ink); margin-bottom: 4px; }
